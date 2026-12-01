@@ -31,29 +31,33 @@ task1 :: proc(filepath: string) {
 
 	result := create_map(data)
 
-	top_keys: [3]string
-	top_values: [3]int
+	keys: [3]string
+	values: [3]int
+
+	for i in 0 ..< 3 {
+		values[i] = max(int)
+	}
 
 	for key, value in result {
 		current_val := value
 		current_key := key
 		for i in 0 ..< 3 {
-			if current_val > top_values[i] {
-				temp := top_values[i]
-				top_values[i] = current_val
+			if current_val < values[i] {
+				temp := values[i]
+				values[i] = current_val
 				current_val = temp
 
-				temp_key := top_keys[i]
-				top_keys[i] = current_key
+				temp_key := keys[i]
+				keys[i] = current_key
 				current_key = temp_key
 			}
 		}
 	}
 
-	fmt.println(top_keys)
-	id_1, _ := strconv.parse_int(top_keys[0], 10)
-	id_2, _ := strconv.parse_int(top_keys[1], 10)
-	id_3, _ := strconv.parse_int(top_keys[2], 10)
+	fmt.println(keys)
+	id_1, _ := strconv.parse_int(keys[0], 10)
+	id_2, _ := strconv.parse_int(keys[1], 10)
+	id_3, _ := strconv.parse_int(keys[2], 10)
 
 	fmt.println(id_1 * id_2 * id_3)
 }
