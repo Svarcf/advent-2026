@@ -1,5 +1,5 @@
 package main
 
 main :: proc() {
-	task3("./files/task3.txt")
+	task3_2("./files/task3.txt")
 }
