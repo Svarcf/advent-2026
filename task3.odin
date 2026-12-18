@@ -12,8 +12,8 @@ reset_array :: proc(arr: []int) {
 }
 
 
-task3 :: proc(fileName: string) {
-	data, err := os.read_entire_file(fileName, context.allocator)
+task3 :: proc(file_name: string) {
+	data, err := os.read_entire_file(file_name, context.allocator)
 	if err != nil {
 		//error
 		return
