@@ -5,6 +5,7 @@ import "core:fmt"
 import "core:os"
 import "core:strconv"
 import "core:strings"
+import "core:terminal"
 import "core:text/regex"
 
 Command_Type :: enum {
@@ -104,6 +105,28 @@ execute_and_save :: proc(
 	return terminal
 }
 
+task_5_recursion :: proc(
+	terminal: string,
+	input_commands: []string,
+	available_commands: [6]Command,
+	current_command: int,
+	set: ^Collections.Set,
+) {
+	if (len(terminal) > 4) {
+		return
+	}
+	curr_terminal := execute_input(terminal, input_commands[current_command], available_commands)
+	curr_terminal_num := convert_number(curr_terminal)
+	if (Collections.set_contains(set, curr_terminal_num) || len(curr_terminal) > 4) {
+		return
+	}
+
+	Collections.set_add(set, curr_terminal_num)
+	for i in 0 ..< len(input_commands) {
+		task_5_recursion(curr_terminal, input_commands, available_commands, i, set)
+	}
+}
+
 task5 :: proc(file_path: string) {
 	data, err := os.read_entire_file(file_path, context.allocator)
 	if err != nil {
@@ -115,26 +138,6 @@ task5 :: proc(file_path: string) {
 	commands := strings.split(strings.trim_right(string(data), "\n"), " ", context.allocator)
 	numbers := make(Collections.Set)
 	defer delete(numbers)
-
-	for command in commands {
-		execute_and_save("0", command, available_cmds, &numbers)
-	}
-
-	for command in commands {
-		for command2 in commands {
-			terminal := execute_and_save("0", command, available_cmds, &numbers)
-			terminal = execute_and_save(terminal, command2, available_cmds, &numbers)
-		}
-	}
-	for command in commands {
-		for command2 in commands {
-			for command3 in commands {
-				terminal := execute_and_save("0", command, available_cmds, &numbers)
-				terminal = execute_and_save(terminal, command2, available_cmds, &numbers)
-				terminal = execute_and_save(terminal, command3, available_cmds, &numbers)
-			}
-		}
-	}
-
+	task_5_recursion("0", commands, available_cmds, 0, &numbers)
 	fmt.println("SUM IS:", Collections.sum_set(numbers))
 }

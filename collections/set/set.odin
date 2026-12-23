@@ -7,7 +7,7 @@ set_add :: proc(s: ^Set, value: int) {
 	s^[value] = {}
 }
 
-set_contains :: proc(s: Set, value: int) -> bool {
+set_contains :: proc(s: ^Set, value: int) -> bool {
 	_, exists := s[value]
 	return exists
 }
