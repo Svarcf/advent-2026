@@ -5,7 +5,6 @@ import "core:fmt"
 import "core:os"
 import "core:strconv"
 import "core:strings"
-import "core:terminal"
 import "core:text/regex"
 
 Command_Type :: enum {
